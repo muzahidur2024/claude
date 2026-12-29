@@ -1,0 +1,92 @@
+{
+  "checkin": {
+    "gentle": ["Psst. Still on it?", "Tiny knock. How's it going?", "Just peeking. All well?", "It's me. Softly. How's the task?", "I walked quietly. Did you notice?"],
+    "buddy": ["Hey buddy, did you complete it?", "Boss here. Status, please!", "Tap tap. How's our big project?", "I'm on my rounds. You're my rounds.", "Quick check! I brought my serious face.", "Your manager has arrived. It's me."],
+    "pushy": ["I cleared my nap for this.", "The paw is up. The paw waits.", "I have a clipboard. It's invisible.", "Report! I practised that in a mirror.", "This is a meeting. I called it.", "I put on my big voice. Well?"]
+  },
+  "retry": {
+    "gentle": ["Me again. Still soft.", "I came back. I missed the screen."],
+    "buddy": ["Take two. I rehearsed.", "I'm back. I forgot my dramatic exit."],
+    "pushy": ["Round two. I stretched first.", "The paw returns. The paw is legend."]
+  },
+  "onit": {
+    "gentle": ["Lovely. I'll tiptoe off.", "Good. I'll be right over there."],
+    "buddy": ["Go for it. Finish it today.", "Knew it. Told the whole office.", "Excellent. I'll go look important."],
+    "pushy": ["As planned. By me. Just now.", "Splendid. Meeting over. I won it.", "Approved! I have a stamp somewhere."]
+  },
+  "snooze": {
+    "gentle": ["Five minutes. I'll count softly.", "Of course. Take all five."],
+    "buddy": ["Five minutes. Shaking on it. Paw?", "Deal. I'll guard the clock."],
+    "pushy": ["Five. I'll sign the paperwork.", "Granted. I am a generous ruler."]
+  },
+  "drifted": {
+    "gentle": ["Tiny step? I'll wait.", "That's okay. What's one small bit?"],
+    "buddy": ["Happens to me hourly. One tiny step?", "I once drifted into a box. Tiny step?"],
+    "pushy": ["Honest! I respect it. One tiny step?", "New plan! I love plans. Smallest step?"]
+  },
+  "tinyStart": {
+    "gentle": ["Two little minutes. I'm here."],
+    "buddy": ["Two minutes. I'll hold my breath. Ish."],
+    "pushy": ["Two minutes! I'm timing with my tail."]
+  },
+  "tinyDone": {
+    "gentle": ["Two minutes, done. That was lovely.", "Look at that. A real start."],
+    "buddy": ["Two minutes! Did you see us?", "That counts. I checked with myself."],
+    "pushy": ["Magnificent. I barely had to shout.", "Two whole minutes! Alert the press."]
+  },
+  "sulk": {
+    "any": ["Fine. I'll file this under betrayal.", "I'm not sulking. I'm facing the wall.", "This is my thinking side.", "I shall write about this in my memoir.", "Ignored. In my own office. By a wall.", "My back is also very commanding."]
+  },
+  "done": {
+    "any": ["WE did it. Mostly me.", "Done! I supervised so hard.", "I'm not crying. It's office dust.", "Frame it! Frame me next to it!", "Promoted! Both of us! Me first!", "I knew you could. I told the plant."]
+  },
+  "offer": {
+    "gentle": ["Another one? Or a rest?", "Shall we look at the next one?"],
+    "buddy": ["Next up? I'm already standing.", "Ready for another? I kept your seat warm."],
+    "pushy": ["The next one trembles before us.", "Onward? I've already pointed at it."]
+  },
+  "allDone": {
+    "any": ["Nothing left! I run a tight ship.", "The list is empty. I am a genius.", "All done. Office closed. Nap time."]
+  },
+  "stop": {
+    "any": ["Good shift. I'll lock up.", "Office closed. I'm off to nap loudly."]
+  },
+  "start": {
+    "gentle": ["Okay. Off we go, softly.", "I'll be nearby. Take your time."],
+    "buddy": ["We're open for business!", "Go go go. I'll do the pacing."],
+    "pushy": ["Work begins! I've rung a tiny bell.", "To your desk! I'll be on mine. It's yours."]
+  },
+  "pause": {
+    "any": ["Paused. I'll guard the biscuits.", "Break time. I invented those."]
+  },
+  "resume": {
+    "any": ["And we're back. I never left.", "Resuming! I kept my hat warm."]
+  },
+  "poked": {
+    "any": ["Hey! That's the boss you're poking.", "Rude. Do it again.", "I felt that in my title.", "My belly is a restricted area.", "Boop received. Filed. Cherished.", "Careful. I'm full of authority.", "That tickles. I mean: order!"]
+  },
+  "dragged": {
+    "any": ["Unhand me! Slowly. This is nice.", "I'm being relocated!", "Put me down! Over there. Bit left.", "Business trip!"]
+  },
+  "dropped": {
+    "any": ["New office. I meant to do that.", "Acceptable view.", "I live here now."]
+  },
+  "yarn": {
+    "any": ["The ball! I mean, the quarterly ball.", "It moved! Security!", "Got it! Nobody saw the wobble.", "This is a serious business ball.", "Fetch is for dogs. This is strategy."]
+  },
+  "ball": {
+    "any": ["Look what was inside the ball.", "The ball had a message. Spooky.", "I found our task in the yarn."]
+  },
+  "reminder": {
+    "any": ["I made a sign. With my own paw.", "Official notice! Please admire it.", "Sign delivery! My arm is tired."]
+  },
+  "hello": {
+    "any": ["Tokka, boss of this office. Hello.", "I've come about the job. I'm the boss."]
+  },
+  "treat": {
+    "any": ["My fish. Earned by you. Weird system.", "I count them nightly. For safety."]
+  },
+  "trialEnd": {
+    "any": ["The wardrobe is locked. I'm still here."]
+  }
+}

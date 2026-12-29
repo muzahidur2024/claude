@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tokka</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="./panel.css">
+</head>
+<body>
+  <main id="welcome" hidden>
+    <div id="stageCat"></div>
+    <ol id="dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+    <section class="cardlet" data-step="0">
+      <h1>I'm Tokka. I run this office.</h1>
+      <p>Nobody has told me otherwise. I live above your taskbar, and I check in on one task at a time.</p>
+      <button class="btn main big" data-next>Nice to meet you, boss</button>
+    </section>
+    <section class="cardlet" data-step="1" hidden>
+      <h1>What are we working on?</h1>
+      <p>One thing is plenty. You can add more later.</p>
+      <form id="firstForm"><input id="firstTask" type="text" maxlength="120" placeholder="Like: Write the first page" aria-label="Your first task" autocomplete="off">
+      <button class="btn main big">That's the one</button></form>
+    </section>
+    <section class="cardlet" data-step="2" hidden>
+      <h1>Ready when you are.</h1>
+      <p>Press Start and I'll knock every <b id="firstMins">20</b> minutes. Drag me anywhere, poke me if you dare. Everything is unlocked for 7 days.</p>
+      <p class="chip" id="firstChip"></p>
+      <button class="btn main big" id="firstStart">Start</button>
+    </section>
+  </main>
+
+  <div id="app" hidden>
+    <nav aria-label="Pages"><button data-page="tasks">Tasks</button><button data-page="reminders">Reminders</button><button data-page="settings">Settings</button></nav>
+
+    <main data-view="tasks">
+      <form id="addForm" class="row"><input id="addText" type="text" maxlength="120" placeholder="Add a task" aria-label="Add a task" autocomplete="off"><button class="btn">Add</button></form>
+      <section id="current"></section>
+      <details id="laterBox"><summary id="laterSum"></summary><ul id="laterList"></ul></details>
+      <section id="jar"><div id="jarArt"></div><div><h2 id="jarCount"></h2><p>One fish per finished task. They never expire.</p></div></section>
+    </main>
+
+    <main data-view="reminders" hidden>
+      <form id="remForm" class="stack">
+        <label>Tokka's sign should say<input id="remText" type="text" maxlength="80" placeholder="Take the cake out of the oven" autocomplete="off"></label>
+        <div class="row"><label>At<input id="remTime" type="time" required></label>
+          <label>How often<select id="remRepeat"><option value="once">Once</option><option value="daily">Every day</option></select></label>
+          <button class="btn main">Add</button></div>
+        <p id="remNote" class="note">A time that has passed today means tomorrow.</p>
+      </form>
+      <ul id="remList"></ul>
+    </main>
+
+    <main data-view="settings" hidden>
+      <section><h2>Mood</h2><div id="moods" class="picks" role="radiogroup" aria-label="Mood"></div></section>
+      <section><h2>Outfit</h2><div id="outfits" class="picks wear" role="radiogroup" aria-label="Outfit"></div></section>
+      <section><h2>Check in every</h2><div id="intervals" class="picks" role="radiogroup" aria-label="Check-in interval"></div></section>
+      <section><h2>Size</h2><div id="sizes" class="picks" role="radiogroup" aria-label="Size"></div></section>
+      <section class="switches">
+        <label><input type="checkbox" id="sound"><span>Sound</span></label>
+        <label id="autoRow"><input type="checkbox" id="autostart"><span>Start with Windows</span></label>
+        <label><input type="checkbox" id="reducedMotion"><span>Reduced motion</span></label>
+        <label><input type="checkbox" id="quietOn"><span>Quiet hours</span></label>
+        <div id="quietTimes" class="row"><label>From<input type="time" id="quietFrom"></label><label>To<input type="time" id="quietTo"></label></div>
+      </section>
+      <section><h2>Licence</h2><div id="licence"></div></section>
+      <section><h2>My data</h2><p class="note">Your tasks live in one file on this computer. Nothing is sent anywhere, except your licence key when it is checked.</p>
+        <div class="row"><button class="btn" id="export">Export</button><button class="btn" id="erase">Delete everything</button></div>
+        <div id="eraseAsk" hidden><p>Delete all tasks, reminders, fish and settings? This can't be undone.</p><div class="row"><button class="btn danger" id="eraseYes">Yes, delete</button><button class="btn" id="eraseNo">Keep them</button></div></div>
+        <p id="dataNote" class="note" role="status"></p></section>
+      <p class="note" id="about"></p>
+    </main>
+  </div>
+  <script type="module" src="./panel.ts"></script>
+</body>
+</html>

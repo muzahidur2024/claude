@@ -1,0 +1,39 @@
+appId: com.tokka.app
+productName: Tokka
+copyright: Copyright © Tokka
+directories: { output: release, buildResources: build }
+files:
+  - dist/**
+  - assets/*.png
+  - package.json
+  - "!node_modules/koffi/{src,vendor,doc}/**"
+  - "!node_modules/@koromix/koffi-{linux,darwin,freebsd,openbsd,android}*/**"
+asar: true
+asarUnpack: ["**/*.node", "node_modules/@koromix/**"]
+npmRebuild: false
+electronLanguages: [en-US]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  icon: build/icon.ico
+nsis:
+  oneClick: true
+  perMachine: false
+  artifactName: Tokka-Setup.exe
+  shortcutName: Tokka
+  createDesktopShortcut: true
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  differentialPackage: false
+appx:
+  # Placeholders. Replace them with the values from Partner Center before a Store upload.
+  identityName: Placeholder.Tokka
+  publisher: CN=00000000-0000-0000-0000-000000000000
+  publisherDisplayName: Tokka
+  displayName: Tokka
+  backgroundColor: "#fff1cf"
+  artifactName: Tokka-Store.appx
+publish: null

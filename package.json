@@ -1,0 +1,34 @@
+{
+  "name": "tokka",
+  "productName": "Tokka",
+  "version": "1.0.0",
+  "description": "A tiny, overdramatic cat boss that checks in on your current task.",
+  "author": "Tokka",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "test:app": "playwright test --trace off",
+    "dist": "npm run build && electron-builder --win nsis --publish never",
+    "dist:appx": "electron-builder --win appx --publish never"
+  },
+  "devDependencies": {
+    "@fontsource-variable/grandstander": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "koffi": "^3.6.0"
+  }
+}
