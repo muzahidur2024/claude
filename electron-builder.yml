@@ -6,8 +6,6 @@ files:
   - dist/**
   - assets/*.png
   - package.json
-  - "!node_modules/koffi/{src/koffi/src,vendor,doc}/**"
-  - "!node_modules/@koromix/koffi-{linux,darwin,freebsd,openbsd,android}*/**"
 asar: true
 asarUnpack: ["**/*.node", "node_modules/@koromix/**"]
 npmRebuild: false
