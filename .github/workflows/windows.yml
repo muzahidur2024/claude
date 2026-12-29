@@ -1,0 +1,113 @@
+name: Windows
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["src/**", "test/**", "e2e/**", "scripts/**", "assets/**", "build/**", "package*.json", "*.config.ts", "tsconfig.json", "electron-builder.yml", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults: { run: { shell: pwsh } }
+    env:
+      TOKKA_SHOTS: ${{ github.workspace }}\ci-out\shots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Prepare
+        run: New-Item -ItemType Directory -Force ci-out/shots | Out-Null
+      - name: Install packages
+        id: deps
+        run: |
+          npm ci 2>&1 | Tee-Object -Append ci-out/log.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Types and logic tests
+        id: logic
+        run: |
+          npx tsc --noEmit 2>&1 | Tee-Object -Append ci-out/log.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npx vitest run 2>&1 | Tee-Object -Append ci-out/log.txt
+          exit $LASTEXITCODE
+      - name: Build the installer
+        id: build
+        run: |
+          npm run dist 2>&1 | Tee-Object -Append ci-out/log.txt
+          exit $LASTEXITCODE
+      - name: Build the Store package (allowed to fail)
+        id: appx
+        continue-on-error: true
+        run: |
+          npm run dist:appx 2>&1 | Tee-Object -Append ci-out/log.txt
+          exit $LASTEXITCODE
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with: { name: Tokka-Setup, path: release/Tokka-Setup.exe, if-no-files-found: error }
+      - name: Upload the Store package
+        if: steps.appx.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: { name: Tokka-Store, path: release/Tokka-Store.appx }
+      - name: Install silently
+        id: install
+        run: |
+          $p = Start-Process release/Tokka-Setup.exe -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode) { throw "installer exit code $($p.ExitCode)" }
+          $exe = "$env:LOCALAPPDATA\Programs\tokka\Tokka.exe"
+          for ($i = 0; $i -lt 30 -and -not (Test-Path $exe); $i++) { Start-Sleep 1 }
+          if (-not (Test-Path $exe)) { throw 'Tokka.exe is missing after install' }
+          Start-Sleep 3
+          Get-Process Tokka -ErrorAction SilentlyContinue | Stop-Process -Force
+          "TOKKA_EXE=$exe" | Out-File -Append $env:GITHUB_ENV
+          "installed: $exe" | Tee-Object -Append ci-out/log.txt
+      - name: Test the installed app with real mouse and windows
+        id: real
+        timeout-minutes: 3
+        run: |
+          node e2e/windows-real.mjs 2>&1 | Tee-Object -Append ci-out/log.txt
+          exit $LASTEXITCODE
+      - name: Test every flow in the installed app
+        id: flows
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          Get-Process Tokka -ErrorAction SilentlyContinue | Stop-Process -Force
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point(2, 2)
+          npx playwright test --trace off 2>&1 | Tee-Object -Append ci-out/log.txt
+          exit $LASTEXITCODE
+      - name: Uninstall
+        id: uninstall
+        timeout-minutes: 2
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          Get-Process Tokka -ErrorAction SilentlyContinue | Stop-Process -Force
+          $dir = "$env:LOCALAPPDATA\Programs\tokka"
+          Start-Process "$dir\Uninstall Tokka.exe" -ArgumentList '/S' -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path "$dir\Tokka.exe"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$dir\Tokka.exe") { throw 'still there after uninstall' }
+          'uninstalled' | Tee-Object -Append ci-out/log.txt
+      - name: Write the report
+        if: always()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: node scripts/ci-report.mjs
+      - name: Save results to ci-results
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf ../results
+          if git fetch --depth 1 origin ci-results; then git worktree add ../results FETCH_HEAD; else git worktree add --detach --no-checkout ../results; (cd ../results && git checkout --orphan ci-results-new && git rm -rfq --cached . ); fi
+          cd ../results
+          rm -rf ./*
+          cp -r "$GITHUB_WORKSPACE"/ci-out/publish/. .
+          git add -A .
+          git commit -q -m "Windows results for ${GITHUB_SHA::8}" || exit 0
+          git push origin HEAD:refs/heads/ci-results
