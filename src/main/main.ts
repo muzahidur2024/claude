@@ -160,10 +160,15 @@ function onDrag(step: string, x: number, y: number): void {
 
 // ---- panel window --------------------------------------------------------------------
 
+/** The panel, unless it is gone or half gone. */
+function livePanel(): BrowserWindow | null {
+  if (panel && (panel.isDestroyed() || !panel.webContents || panel.webContents.isDestroyed())) panel = null;
+  return panel;
+}
 function openPanel(to: Page, add = false): void {
   page = brain.data.firstRunDone ? to : 'welcome';
   focusAdd = add && page === 'tasks';
-  if (panel) {
+  if (livePanel() && panel) {
     if (panel.isMinimized()) panel.restore();
     panel.show(); panel.focus();
     sendPanel();
@@ -176,11 +181,11 @@ function openPanel(to: Page, add = false): void {
     webPreferences: webPreferences('panel.cjs'),
   });
   panel.removeMenu();
-  panel.once('ready-to-show', () => { panel?.show(); panel?.focus(); });
+  panel.once('ready-to-show', () => { mine.show(); mine.focus(); });
   const mine = panel;
   mine.webContents.once('destroyed', () => { if (!mine.isDestroyed()) mine.destroy(); });
   panel.on('closed', () => {
-    panel = null;
+    if (panel === mine) panel = null;
     // Closing the welcome cards early is fine: Tokka just appears.
     if (!quitting && !brain.data.firstRunDone) { finishFirstRun(); }
   });
@@ -198,7 +203,7 @@ function panelState(): PanelState {
     asking, shortcutOk, storeBuild: !!process.windowsStore, version: app.getVersion(), now: now(),
   };
 }
-function sendPanel(): void { panel?.webContents.send('panel:state', panelState()); }
+function sendPanel(): void { livePanel()?.webContents.send('panel:state', panelState()); }
 
 function finishFirstRun(): void {
   if (brain.data.firstRunDone) return;
@@ -270,7 +275,7 @@ async function exportData(): Promise<boolean> {
   if (TEST) file = path.join(app.getPath('userData'), 'export.json');
   else {
     const opts = { defaultPath: path.join(app.getPath('documents'), 'tokka-data.json'), filters: [{ name: 'JSON', extensions: ['json'] }] };
-    const r = panel ? await dialog.showSaveDialog(panel, opts) : await dialog.showSaveDialog(opts);
+    const r = livePanel() ? await dialog.showSaveDialog(panel!, opts) : await dialog.showSaveDialog(opts);
     file = r.canceled ? undefined : r.filePath;
   }
   if (!file) return false;
@@ -328,7 +333,7 @@ function tick(): void {
   brain.tick(silence !== null || !brain.data.firstRunDone);
   showOrHidePet();
   sendPet();
-  if (panel?.isVisible()) sendPanel();
+  if (livePanel()?.isVisible()) sendPanel();
   if (beats % 600 === 0) save();
   if (beats % 3600 === 5) void recheck();
 }
@@ -336,7 +341,7 @@ function tick(): void {
 // ---- messages from our own windows only ---------------------------------------------------------
 
 const fromPet = (e: IpcMainEvent): boolean => !!pet && e.sender === pet.webContents;
-const fromPanel = (e: IpcMainEvent | IpcMainInvokeEvent): boolean => !!panel && e.sender === panel.webContents;
+const fromPanel = (e: IpcMainEvent | IpcMainInvokeEvent): boolean => e.sender === livePanel()?.webContents;
 const onPet = (channel: string, fn: (...a: never[]) => void): void => {
   ipcMain.on(channel, (e, ...a) => { if (fromPet(e)) fn(...(a as never[])); });
 };
