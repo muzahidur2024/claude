@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokka, a tiny boss for your taskbar</title>
+<meta name="description" content="Tokka is a small, overdramatic cat for Windows. It lives above your taskbar and checks in on the one task you picked.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="intro">
+    <img src="logo.svg" alt="" width="84" height="84">
+    <h1>Tokka is a tiny cat who thinks it runs your office.</h1>
+    <p>Pick one task and press Start. Every 20 minutes Tokka walks in, taps on your screen and asks how it's going. Ignore it and it sulks. Finish and it throws a party.</p>
+    <form id="mail" action="" method="post">
+      <label for="email">Hear when Tokka is out</label>
+      <div class="field"><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><button>Tell me</button></div>
+      <p id="note" role="status"></p>
+    </form>
+  </div>
+  <figure class="screen"><figcaption>Tokka, on duty</figcaption>
+    <video src="tokka-1080x1080.mp4" poster="poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Someone drifts from a report to a list of spoons. Tokka taps the screen, is ignored, sulks, and celebrates when the report is done."></video></figure>
+</header>
+
+<main>
+  <section class="replies">
+    <h2>It asks. You have four ways out.</h2>
+    <dl>
+      <div><dt>I'm on it</dt><dd>Tokka nods and goes back to its nap.</dd></div>
+      <div><dt>Five more minutes</dt><dd>You get exactly five minutes of silence.</dd></div>
+      <div><dt>I drifted</dt><dd>No lecture. It asks for one tiny step and sets a two-minute timer.</dd></div>
+      <div><dt>Done!</dt><dd>Confetti. Its question-mark tail snaps into an exclamation mark, and a fish goes in the treat jar.</dd></div>
+    </dl>
+  </section>
+
+  <section class="quiet">
+    <h2>A boss that knows when to be quiet</h2>
+    <p>Tokka stays silent while something is full screen, while you present, when your screen is locked, when you've been away for five minutes, in your quiet hours, and whenever you pause it.</p>
+    <p>It only checks in while a session is running. Clicks go straight through the empty space around it.</p>
+  </section>
+
+  <section class="price">
+    <h2>Free, or $7 once</h2>
+    <div class="plans">
+      <div><h3>First 7 days</h3><p>Everything is unlocked. No account, no card.</p></div>
+      <div><h3>Free after that</h3><p>All tasks, sessions and reminders, in the Gentle mood, with Tokka's own fur as its outfit.</p></div>
+      <div><h3>$7, paid once</h3><p>All three moods and six outfits: tie, crown, raincoat, scarf, headphones and a tiny robot suit.</p></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions for the boss</h2>
+    <details><summary>Which computers does it run on?</summary><p>64-bit Windows 10 and 11.</p></details>
+    <details><summary>Does it watch what I do?</summary><p>No. Tokka can't see your windows, your typing or your browser. It asks Windows whether something is full screen and how long the mouse and keyboard have been still, so it knows when to stay quiet. None of that is stored or sent.</p></details>
+    <details><summary>Does it need the internet?</summary><p>Only to check a licence key: once when you enter it, then every 14 days. If you're offline it keeps working for another 30 days. Without a key it never goes online.</p></details>
+    <details><summary>Where are my tasks kept?</summary><p>In one file on your computer. You can export it or delete it in Settings.</p></details>
+    <details><summary>Will I lose anything if I skip a day?</summary><p>No. There are no streaks. Fish stay in the jar.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Yes, within 30 days. Reply to your receipt.</p></details>
+  </section>
+</main>
+
+<footer>
+  <button id="pet" aria-label="Poke Tokka"></button><p id="says" role="status">You scrolled to my office.</p>
+  <div class="bar"><span>Tokka</span><a href="privacy.html">Privacy</a></div>
+</footer>
+<script src="cat.js"></script><script src="site.js"></script>
+</body>
+</html>

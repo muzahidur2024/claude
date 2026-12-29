@@ -28,6 +28,7 @@ nsis:
   runAfterFinish: true
   deleteAppDataOnUninstall: false
   differentialPackage: false
+  include: build/installer.nsh
 appx:
   # Placeholders. Replace them with the values from Partner Center before a Store upload.
   identityName: Placeholder.Tokka

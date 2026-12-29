@@ -88,6 +88,8 @@ function goHome(): void {
   if (ball || held) return;
   walkTo(homeX, () => {
     act(anim === 'nap' ? 'nap' : 'sit', false);
+    // The mouse may already be resting on it.
+    if (hovering) { clearTimeout(cardTimer); cardTimer = window.setTimeout(showCard, 220); }
     // On duty it naps quickly, so nothing moves in the corner of your eye.
     after(view?.session === 'on' ? 6 : 45, () => { if (!hovering && !ball) act('nap', false); });
   });
@@ -184,7 +186,7 @@ function test(mx: number, my: number): void {
   if (hit !== hovering) {
     hovering = hit;
     clearTimeout(cardTimer);
-    cardTimer = window.setTimeout(hit ? showCard : hideCard, hit ? 220 : 450);
+    cardTimer = window.setTimeout(hit ? showCard : () => { hideCard(); if (view?.scene === 'rest' && !trip) goHome(); }, hit ? 220 : 450);
   }
 }
 addEventListener('mousemove', (e) => { mouse = { x: e.clientX, y: e.clientY }; test(mouse.x, mouse.y); });

@@ -111,7 +111,7 @@ export function pose(anim: Anim, t: number, dir: -1 | 1 = -1): Pose {
       const turn = ease(t / 0.55), c = max(0, t - 2.2) % 5.5;
       const peek = t > 2.2 ? hold(c, 0.6, 2.2, 0.3) : 0;
       return P({
-        look: t < 1.5 ? turn * 3 : -3 + peek * 1.25, sy: 0.95 + sin(t * 1.4) * 0.014, sx: 1.03, lean: peek * -7, lookY: 3,
+        look: t < 1.5 ? turn * 4.2 : -4.2 + peek * 2.45, sy: 0.95 + sin(t * 1.4) * 0.014, sx: 1.03, lean: peek * -7, lookY: 3,
         browL: -5, browR: -5 + peek * 4, browLA: 16, browRA: -16, smile: -0.7, eye: 1, pawX: -76, pawY: -42, pawR: -160,
         handX: 58, handY: -36, tailX: -turn * 74, tailY: 0, wag: sin(t * 5) * (t % 4 < 1.2 ? 11 : 3), footLX: -4, footRX: 4, open: blink(t), ear: -5, blush: 0.3,
       });

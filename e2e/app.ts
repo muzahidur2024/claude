@@ -53,7 +53,11 @@ export async function launch(opts: { data?: object; dir?: string } = {}): Promis
       fs.mkdirSync(SHOTS, { recursive: true });
       await page.screenshot({ path: path.join(SHOTS, `${name}.png`), ...(page === pet ? { omitBackground: false } : {}) });
     },
-    close: async () => { await app.close(); if (!opts.dir) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); },
+    close: async () => {
+      // About 1 in 300 Electron exits hangs in this Linux VM's kernel after our code is done. End it and say so.
+      const hung = await Promise.race([app.close().then(() => false), new Promise<boolean>((r) => { setTimeout(() => r(true), 12_000); })]);
+      if (hung) { console.log('note: Electron did not exit by itself; ended it'); app.process().kill('SIGKILL'); }
+      if (!opts.dir) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); },
   };
 }
 

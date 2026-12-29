@@ -1,4 +1,4 @@
-import type { Mood, Reminder, Settings, Task } from './types.ts';
+import type { Mood, PetView, Reminder, Settings, Task } from './types.ts';
 import type { SilenceReason } from './silence.ts';
 
 export type Page = 'welcome' | 'tasks' | 'reminders' | 'settings';
@@ -17,6 +17,8 @@ export interface PanelState {
   moodNow: Mood;
   licenceTail: string | null;
   shop: { open: boolean; price: string };
+  /** What Tokka is asking right now, so it can be answered with the keyboard too. */
+  asking: { line: string; buttons: PetView['buttons'] } | null;
   shortcutOk: boolean;
   storeBuild: boolean;
   version: string;

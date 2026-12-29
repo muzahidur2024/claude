@@ -44,6 +44,8 @@ main[data-view] { padding: 18px 20px 26px; display: grid; gap: 18px; align-conte
 #current .when { margin-top: 5px; color: var(--muted); min-height: 1.45em; }
 #current .acts { display: flex; gap: 8px; margin-top: 14px; align-items: center; }
 #current .acts .btn.main { flex: 1; font-size: 16px; padding: 12px 12px 9px; }
+.asking { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.asking p { grid-column: span 2; font: 700 16px/1.25 var(--round); }
 .icons { display: flex; gap: 2px; }
 .icon { width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 9px; background: none; color: var(--ink); display: grid; place-items: center; }
 .icon:hover { background: var(--mustard-soft); }

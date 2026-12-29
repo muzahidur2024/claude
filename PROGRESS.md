@@ -12,10 +12,11 @@ Run 1 ended: not yet
 - [x] 6 Tray, first run, settings, data
 - [x] 7 Trial, licence, outfits
 - [ ] 8 Icon, installer, appx, Windows tests green
-- [ ] 9 Launch kit
+- [x] 9 Launch kit
 - [ ] 10 Final review
 
 Next step: get the Windows workflow green (8), then the launch kit (9).
 
 ## Log
 - Run 1: the repo was empty, so `claude/tokka` has no parent branch.
+- Run 1: about 1 in 300 Electron exits on the Linux VM hangs in the kernel after our code is done. The test harness ends it and prints a note.

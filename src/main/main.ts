@@ -169,13 +169,14 @@ function openPanel(to: Page, add = false): void {
 }
 
 function panelState(): PanelState {
-  const d = brain.data, plan = planFor(d, now());
+  const d = brain.data, plan = planFor(d, now()), view = brain.view();
+  const asking = ['ask', 'tinyDone', 'offer', 'ball'].includes(view.scene) ? { line: view.line ?? '', buttons: view.buttons } : null;
   return {
     page, firstRunDone: d.firstRunDone, tasks: d.tasks, reminders: d.reminders, settings: d.settings, fish: d.fish,
     session: brain.session, nextCheckIn: brain.nextCheckIn, silence, plan, moodNow: moodFor(d.settings, plan),
     licenceTail: d.licence ? d.licence.key.slice(-4) : null,
     shop: { open: !!(shop.gumroadProductId && shop.buyUrl), price: shop.price },
-    shortcutOk, storeBuild: !!process.windowsStore, version: app.getVersion(), now: now(),
+    asking, shortcutOk, storeBuild: !!process.windowsStore, version: app.getVersion(), now: now(),
   };
 }
 function sendPanel(): void { panel?.webContents.send('panel:state', panelState()); }
@@ -195,6 +196,7 @@ const acts: Record<string, (...a: unknown[]) => unknown> = {
   deleteTask: (id) => brain.deleteTask(String(id)),
   finishTask: (id) => brain.finish(String(id)),
   toggle: () => toggle(),
+  press: (id) => brain.press(id as PetButton),
   addReminder: (r) => brain.addReminder((r ?? {}) as { text: unknown; time: unknown; repeat: unknown }),
   deleteReminder: (id) => brain.deleteReminder(String(id)),
   settings: (patch) => {
@@ -268,7 +270,7 @@ function deleteData(): void {
 
 function setAutostart(on: boolean): void {
   if (process.platform !== 'win32' || process.windowsStore) return;
-  app.setLoginItemSettings({ openAtLogin: on, path: process.execPath, args: [] });
+  app.setLoginItemSettings({ openAtLogin: on, name: 'Tokka', path: process.execPath, args: [] });
 }
 
 // ---- tray and shortcut --------------------------------------------------------------------

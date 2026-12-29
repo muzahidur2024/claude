@@ -94,12 +94,22 @@ function drawTasks(): void {
     const when = el('p', 'when'); when.id = 'when';
     const acts = el('div', 'acts'), go = el('button', 'btn main', on ? 'Pause' : state.session === 'paused' ? 'Resume' : 'Start');
     go.onclick = () => api.act('toggle'); go.id = 'go';
+    if (state.asking) {
+      const ask = el('div', 'asking');
+      ask.setAttribute('role', 'group'); ask.setAttribute('aria-label', 'Tokka asks');
+      ask.append(el('p', '', state.asking.line), ...state.asking.buttons.map((b) => { const x = el('button', b.main ? 'btn main' : 'btn', b.label); x.onclick = () => api.act('press', b.id); return x; }));
+      box.append(when, ask);
+      return drawLater(rest);
+    }
     const done = el('button', 'btn', 'Done!'); done.onclick = () => api.act('finishTask', now.id);
     const icons = el('div', 'icons');
     icons.append(iconBtn(ICONS.edit, 'Edit', () => edit(now.id)), iconBtn(ICONS.bin, 'Delete', () => api.act('deleteTask', now.id)));
     acts.append(go, done, icons);
     box.append(when, acts);
   }
+  drawLater(rest);
+}
+function drawLater(rest: Task[]): void {
   $('laterBox').hidden = !rest.length;
   $('laterSum').textContent = `Later (${rest.length})`;
   $('laterList').replaceChildren(...rest.map((t, i) => {
@@ -119,9 +129,9 @@ function drawWhen(): void {
   if (!w) return;
   const why = { 'quiet-hours': `Quiet hours until ${clockText(state.settings.quiet.to)}. Tokka stays silent.`, hidden: 'Tokka is hidden, so it stays silent.' } as Record<string, string>;
   const mins = state.nextCheckIn === null ? 0 : Math.max(1, Math.ceil((state.nextCheckIn - state.now) / 60_000));
-  w.textContent = state.session === 'off' ? `Tokka will check in every ${state.settings.interval} minutes.`
+  w.textContent = state.asking && state.session === 'off' ? 'Tokka is asking:' : state.session === 'off' ? `Tokka will check in every ${state.settings.interval} minutes.`
     : state.session === 'paused' ? 'Paused. No check-ins until you resume.'
-      : (state.silence && why[state.silence]) || (state.nextCheckIn === null ? 'Tokka is on it.' : `Next check-in in ${mins} ${mins === 1 ? 'minute' : 'minutes'}.`);
+      : (state.silence && why[state.silence]) || (state.nextCheckIn === null ? (state.asking ? 'Tokka is asking:' : 'Tokka is on it.') : `Next check-in in ${mins} ${mins === 1 ? 'minute' : 'minutes'}.`);
 }
 function drawJar(): void {
   $('jarCount').textContent = `${state.fish} fish in the treat jar`;
@@ -253,7 +263,7 @@ function draw(): void {
     document.querySelectorAll<HTMLElement>('nav button').forEach((b) => { if (b.dataset.page === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     scrollTo(0, 0);
   });
-  once('tasks', [s.tasks, s.session, editing], drawTasks);
+  once('tasks', [s.tasks, s.session, s.asking, editing], drawTasks);
   drawWhen();
   once('jar', s.fish, drawJar);
   once('reminders', [s.reminders, new Date(s.now).getDate()], drawReminders);

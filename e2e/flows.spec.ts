@@ -200,6 +200,38 @@ test('tasks panel: add, edit, reorder, delete, done; survives a restart', async 
   expect(await a.hook((k) => k.brain().data.tasks.map((t: { text: string }) => t.text))).toEqual(['Write the report', 'Call the bank']);
 });
 
+test('a check-in can be answered from the panel with the keyboard', async () => {
+  a = await launch({ data: saved() });
+  await a.hook((k) => { k.openPanel('tasks'); });
+  const p = await a.panel();
+  await toCheckIn();
+  await a.shot('23-panel-asking', p);
+  await p.getByRole('group', { name: 'Tokka asks' }).getByRole('button', { name: "I'm on it" }).press('Enter');
+  await expect.poll(() => a.scene()).toBe('nod');
+});
+
+test('reduced motion: no walking and no running animation', async () => {
+  a = await launch({ data: saved(undefined, { settings: { reducedMotion: true } }) });
+  await toCheckIn();
+  await a.pet.waitForTimeout(600);
+  const f = (await debug(a)).frames;
+  await a.pet.waitForTimeout(800);
+  expect((await debug(a)).frames - f).toBeLessThanOrEqual(1);
+  await press(a, 'Done!');
+  await a.pet.waitForTimeout(300); await a.shot('24-reduced-party');
+});
+
+test('naps again after the mouse has left', async () => {
+  a = await launch({ data: saved() });
+  await a.hook((k) => { k.brain().start(); }); await a.advance(8 * SEC);
+  await expect.poll(async () => (await debug(a)).anim, { timeout: 12_000 }).toBe('nap');
+  const c = await catSpot(a);
+  await a.pet.mouse.move(c.x, c.y + 8);
+  await expect.poll(async () => (await debug(a)).anim).toBe('sit');
+  await a.pet.mouse.move(4, 4);
+  await expect.poll(async () => (await debug(a)).anim, { timeout: 12_000 }).toBe('nap');
+});
+
 test('reminders page', async () => {
   a = await launch({ data: saved() });
   await a.hook((k) => { k.openPanel('reminders'); });
