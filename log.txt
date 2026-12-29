@@ -1,5 +1,5 @@
-npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
 npm warn deprecated rimraf@2.6.3: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
@@ -20,14 +20,14 @@ Run `npm audit` for details.
 
  RUN  v5.1.2 D:/a/claude/claude
 
- ✓ test/place.test.ts (4 tests) 18ms
- ✓ test/logic.test.ts (25 tests) 59ms
- ✓ test/brain.test.ts (31 tests) 137ms
+ ✓ test/place.test.ts (4 tests) 12ms
+ ✓ test/logic.test.ts (25 tests) 42ms
+ ✓ test/brain.test.ts (31 tests) 86ms
 
  Test Files  3 passed (3)
       Tests  60 passed (60)
-   Start at  22:17:41
-   Duration  684ms (transform 54%, tests 25%, import 17%, worker 3%)
+   Start at  22:24:37
+   Duration  518ms (transform 61%, tests 23%, import 13%, worker 3%)
 
 
 > tokka@1.0.0 dist
@@ -51,7 +51,7 @@ built dist/
   • building        target=nsis file=release\Tokka-Setup.exe archs=x64 oneClick=true perMachine=false
   • downloaded      label=7zip-win-x64.tar.gz progress=100%
   • downloaded      label=nsis-3.0.4.1.7z progress=100%
-  • no code signing certificate configured, signing is skipped  path=C:\Users\RUNNER~1\AppData\Local\Temp\t-XVgOFt\elevate-staging-1\resources\elevate.exe
+  • no code signing certificate configured, signing is skipped  path=C:\Users\RUNNER~1\AppData\Local\Temp\t-Plthkq\elevate-staging-1\resources\elevate.exe
   • downloaded      label=nsis-resources-3.4.1.7z progress=100%
   • no code signing certificate configured, signing is skipped  path=release\Tokka-Setup.__uninstaller.exe
   • no code signing certificate configured, signing is skipped  path=release\Tokka-Setup.exe
@@ -80,38 +80,40 @@ installed: C:\Users\runneradmin\AppData\Local\Programs\tokka\Tokka.exe
   "display": "[{\"x\":0,\"y\":0,\"width\":1024,\"height\":768},{\"x\":0,\"y\":0,\"width\":1024,\"height\":720}]",
   "version": "1.0.0",
   "clicks pass through empty parts": "ok (1)",
-  "hover shows the card": "FAILED",
-  "a real click pokes the cat": "FAILED (null)",
-  "the cat catches the click": "FAILED",
-  "dragging moves Tokka": "FAILED (918,675 -> 918,675)",
+  "hover shows the card": "ok",
+  "a real click pokes the cat": "ok (That tickles. I mean: order!)",
+  "the cat catches the click": "ok",
+  "dragging moves Tokka": "ok (918,675 -> 766,570)",
   "dragging keeps the window size": "ok (520x410)",
-  "a real click answers the check-in": "FAILED",
+  "a real click answers the check-in": "ok",
   "start with Windows is written": "ok",
   "and removed again": "ok",
-  "crash": "electronApplication.evaluate: TypeError: Object has been destroyed\n    at tick (C:\\Users\\runneradmin\\AppData\\Local\\Programs\\tokka\\resources\\app.asar\\dist\\main\\main.cjs:1561:13)\n    at Object.advance (C:\\Users\\runneradmin\\AppData\\Local\\Programs\\tokka\\resources\\app.asar\\dist\\main\\main.cjs:1673:5)\n    at eval (eval at <anonymous> (eval at evaluate (:377:30)), <anonymous>:3:16)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:46)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)\n    at BrowserWindow.emit (node:events:489:44)\n    at hook (D:\\a\\claude\\claude\\e2e\\windows-real.mjs:29:30)\n    at D:\\a\\claude\\claude\\e2e\\windows-real.mjs:85:30"
+  "restingAnimation": "nap",
+  "idle CPU under 2%": "ok (0.17% of 4 cores)"
 }
 
-Running 19 tests using 1 worker
+Running 20 tests using 1 worker
 
-  ok  1 e2e\flows.spec.ts:15:1 › first run: three cards, then Tokka is on duty (2.6s)
+  ok  1 e2e\flows.spec.ts:15:1 › first run: three cards, then Tokka is on duty (2.4s)
   ok  2 e2e\flows.spec.ts:31:1 › check-in: walks in, taps, "I'm on it" sends it home (3.0s)
-  ok  3 e2e\flows.spec.ts:45:1 › "Five more minutes" is five silent minutes (1.9s)
+  ok  3 e2e\flows.spec.ts:45:1 › "Five more minutes" is five silent minutes (1.8s)
   ok  4 e2e\flows.spec.ts:54:1 › "Done!" parties, adds a fish and offers the next task (7.2s)
-  ok  5 e2e\flows.spec.ts:68:1 › "I drifted" gets a kind reply, a tiny step and two minutes (6.7s)
+  ok  5 e2e\flows.spec.ts:68:1 › "I drifted" gets a kind reply, a tiny step and two minutes (7.1s)
   ok  6 e2e\flows.spec.ts:85:1 › no answer: sulks, peeks, tries once more, then lets it go (5.6s)
-  ok  7 e2e\flows.spec.ts:96:1 › stays silent for full screen, lock, idle and quiet hours (915ms)
+  ok  7 e2e\flows.spec.ts:96:1 › stays silent for full screen, lock, idle and quiet hours (765ms)
   ok  8 e2e\flows.spec.ts:110:1 › reminder: holds a sign until "Got it" (1.5s)
-  ok  9 e2e\flows.spec.ts:124:1 › play: poke, hover card, yarn, drag that is remembered (18.0s)
-  ok 10 e2e\flows.spec.ts:156:1 › three minutes of play in a session: the ball comes back with the task on it (1.5s)
-  ok 11 e2e\flows.spec.ts:166:1 › tasks panel: add, edit, reorder, delete, done; survives a restart (1.6s)
-  ok 12 e2e\flows.spec.ts:203:1 › a check-in can be answered from the panel with the keyboard (2.1s)
-  ok 13 e2e\flows.spec.ts:213:1 › reduced motion: no walking and no running animation (2.6s)
-  ok 14 e2e\flows.spec.ts:224:1 › naps again after the mouse has left (14.7s)
-  ok 15 e2e\flows.spec.ts:235:1 › reminders page (1.2s)
-  ok 16 e2e\flows.spec.ts:249:1 › settings: mood, outfit, size, quiet hours, export and delete (1.9s)
-  ok 17 e2e\flows.spec.ts:280:1 › tray menu and hiding (1.6s)
-  ok 18 e2e\flows.spec.ts:296:1 › after the trial: Gentle and plain, tasks still work, a licence unlocks it again (1.5s)
-  ok 19 e2e\flows.spec.ts:317:1 › windows are locked down (699ms)
+  ok  9 e2e\flows.spec.ts:124:1 › play: poke, hover card, yarn, drag that is remembered (17.8s)
+  ok 10 e2e\flows.spec.ts:156:1 › three minutes of play in a session: the ball comes back with the task on it (1.6s)
+  ok 11 e2e\flows.spec.ts:166:1 › tasks panel: add, edit, reorder, delete, done; survives a restart (1.5s)
+  ok 12 e2e\flows.spec.ts:203:1 › a check-in can be answered from the panel with the keyboard (1.7s)
+  ok 13 e2e\flows.spec.ts:213:1 › reduced motion: no walking and no running animation (2.5s)
+  ok 14 e2e\flows.spec.ts:224:1 › naps again after the mouse has left (14.6s)
+  ok 15 e2e\flows.spec.ts:235:1 › reminders page (1.0s)
+  ok 16 e2e\flows.spec.ts:249:1 › settings: mood, outfit, size, quiet hours, export and delete (2.0s)
+  ok 17 e2e\flows.spec.ts:280:1 › tray menu and hiding (1.7s)
+  ok 18 e2e\flows.spec.ts:296:1 › after the trial: Gentle and plain, tasks still work, a licence unlocks it again (1.3s)
+  ok 19 e2e\flows.spec.ts:317:1 › windows are locked down (608ms)
+  ok 20 e2e\flows.spec.ts:326:1 › survives its panel page vanishing (910ms)
 
-  19 passed (1.3m)
+  20 passed (1.3m)
 uninstalled
