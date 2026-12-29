@@ -1,6 +1,6 @@
-# Windows: FAILED
+# Windows: PASSED
 
-Commit 6d56e05987adb700d720c8c2d65bad4f4751e03a, run 52627944646, 2026-12-29T22:39:21.606Z
+Commit 522497e0bfb8e55761bd3211ea04793e5b4e43ee, run 52630063571, 2026-12-29T22:50:18.710Z
 
 | Step | Result |
 | --- | --- |
@@ -10,7 +10,8 @@ Commit 6d56e05987adb700d720c8c2d65bad4f4751e03a, run 52627944646, 2026-12-29T22:
 | appx | success |
 | install | success |
 | real | success |
-| flows | failure |
+| quit | success |
+| flows | success |
 | uninstall | success |
 
 Real desktop check:
@@ -23,7 +24,7 @@ Real desktop check:
   "version": "1.0.0",
   "clicks pass through empty parts": "ok (1)",
   "hover shows the card": "ok",
-  "a real click pokes the cat": "ok (Careful. I'm full of authority.)",
+  "a real click pokes the cat": "ok (My belly is a restricted area.)",
   "the cat catches the click": "ok",
   "dragging moves Tokka": "ok (918,675 -> 766,570)",
   "dragging keeps the window size": "ok (520x410)",
@@ -31,6 +32,6 @@ Real desktop check:
   "start with Windows is written": "ok",
   "and removed again": "ok",
   "restingAnimation": "nap",
-  "idle CPU under 2%": "ok (0.23% of 4 cores)"
+  "idle CPU under 2%": "ok (0.29% of 4 cores)"
 }
 ```
