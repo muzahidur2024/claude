@@ -88,9 +88,12 @@ jobs:
         run: |
           Get-Process Tokka -ErrorAction SilentlyContinue | Stop-Process -Force
           $dir = "$env:LOCALAPPDATA\Programs\tokka"
+          $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+          Set-ItemProperty $run -Name Tokka -Value "$dir\Tokka.exe"
           Start-Process "$dir\Uninstall Tokka.exe" -ArgumentList '/S' -Wait
           for ($i = 0; $i -lt 30 -and (Test-Path "$dir\Tokka.exe"); $i++) { Start-Sleep 1 }
           if (Test-Path "$dir\Tokka.exe") { throw 'still there after uninstall' }
+          if ((Get-Item $run).Property -contains 'Tokka') { throw 'start-up entry left behind' }
           'uninstalled' | Tee-Object -Append ci-out/log.txt
       - name: Write the report
         if: always()
