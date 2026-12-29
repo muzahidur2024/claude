@@ -2,7 +2,9 @@
 
 Run: 1
 Run 1 started: 2026-12-29T21:30Z (scheduled start)
-Run 1 ended: not yet
+Run 1 ended: 2026-12-29T22:50Z
+
+**ALL DONE**
 
 - [x] 1 Project, tests, Windows workflow building an empty window
 - [x] 2 Cat drawn, all animations, pose sheet
@@ -34,3 +36,4 @@ Next step: none. See FINISHED.md for what only the owner can do.
 8. "Five more minutes" wrapped, and speech bubbles were wider than their words.
 9. The two-minute timer didn't say which tiny step you picked.
 10. Uninstalling left the start-up entry behind.
+- Run 1: final Windows pass at 522497e (run 52630063571): 60 logic tests, 20 flows, real mouse, 40 quits, install, uninstall.

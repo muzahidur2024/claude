@@ -38,7 +38,7 @@ npm ci
 npx install-electron
 npm start            # build and run
 npm test             # logic, on a fake clock
-npm run test:app     # the real app through Playwright (on Linux: xvfb-run -a npm run test:app)
+npm run test:app     # the real app through Playwright (on Linux: scripts/test-app.sh)
 npm run dist         # Windows installer, on Windows
 ```
 

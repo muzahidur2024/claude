@@ -3,7 +3,7 @@
 ## Get the installer
 
 1. Open the repository on GitHub and choose the **Actions** tab.
-2. Choose the newest green run of the **Windows** workflow on `claude/tokka`.
+2. Choose the newest green run of the **Windows** workflow on `claude/tokka`. (The one I checked last is [run 52630063571](https://github.com/muzahidur2024/claude/actions/runs/52630063571).)
 3. At the bottom of the page, under **Artifacts**, download **Tokka-Setup** and unzip it. (GitHub needs you to be signed in, and keeps artifacts for 90 days.)
 4. Run `Tokka-Setup.exe`. Windows may warn that it doesn't know the publisher: **More info**, then **Run anyway**.
 
@@ -28,6 +28,7 @@ The rest, with reasons, is in [DECISIONS.md](DECISIONS.md).
 - **The trial can be restarted** by deleting the data file. I left it that way: it's a $7 cat.
 - **The app takes about 270 MB on disk**, because Electron brings its own browser.
 - **"Start with Windows" is hidden in the Store package.** The Store needs a different mechanism.
+- **One rare hang I never explained.** Twice, the app didn't finish closing while the test tool was attached. It never happened in about 900 plain exits on Linux or 40 on Windows, and Quit now ends the process itself after saving.
 - **No automatic updates.** People download a new installer.
 - **Nobody but me has read the lines.** Whether they are funny is for people to say.
 
