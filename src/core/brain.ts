@@ -260,7 +260,8 @@ export class Brain {
     this.say(moment[kind]);
   }
 
-  hello(): void { if (this.calm) this.say('hello'); }
+  /** The window can appear late; a greeting never pushes away a sign or a ball. */
+  hello(): void { if (this.calm && !this.overlay) this.say('hello'); }
 
   // ---- tasks, reminders, settings -------------------------------------------
 

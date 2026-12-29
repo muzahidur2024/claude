@@ -44,6 +44,8 @@ export async function launch(opts: { data?: object; dir?: string } = {}): Promis
     return p;
   };
   const pet = await find('/pet/');
+  // The greeting comes with the first paint. Wait for it, so it can't land in the middle of a test.
+  if (await hook((k) => k.brain().data.firstRunDone)) await expect.poll(() => hook((k) => k.brain().view().seq), { timeout: 15_000 }).toBeGreaterThan(0);
   return {
     app, pet, dir, problems, hook,
     panel: () => find('/panel/'),

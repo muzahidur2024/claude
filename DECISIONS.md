@@ -24,3 +24,8 @@ Choices made where the plan left room. Newest at the bottom.
 20. **Spell-check downloads are off**, since Chromium would otherwise fetch dictionaries and break "one network call".
 21. **Not code-signed.** That needs a paid certificate, so Windows SmartScreen will warn on first run.
 22. **Store build** hides "Start with Windows": Store apps need a different mechanism.
+- **Packaged app is tested on Linux too.** `npx electron-builder --linux dir`, then `TOKKA_EXE=release/linux-unpacked/tokka scripts/test-app.sh`. The first Windows build never started because a packaging rule left out part of koffi; this check would have caught it. A broken koffi can now only cost full-screen detection.
+- **App pages are read as plain files**, not through `net.fetch`, and a page that fails to load is tried again up to three times.
+- **Each flow test shard gets its own virtual screen** (`scripts/test-app.sh`), so windows and the mouse never mix.
+- **The clip is silent with captions**, so no music licence is needed. The site and texts name a 30-day refund; that is a suggestion for the owner to confirm.
+- **Uninstalling removes the start-up entry** but keeps the user's data file.

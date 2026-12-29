@@ -67,11 +67,13 @@ jobs:
           "installed: $exe" | Tee-Object -Append ci-out/log.txt
       - name: Test the installed app with real mouse and windows
         id: real
+        timeout-minutes: 3
         run: |
           node e2e/windows-real.mjs 2>&1 | Tee-Object -Append ci-out/log.txt
           exit $LASTEXITCODE
       - name: Test every flow in the installed app
         id: flows
+        timeout-minutes: 8
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           Get-Process Tokka -ErrorAction SilentlyContinue | Stop-Process -Force
@@ -81,6 +83,7 @@ jobs:
           exit $LASTEXITCODE
       - name: Uninstall
         id: uninstall
+        timeout-minutes: 2
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           Get-Process Tokka -ErrorAction SilentlyContinue | Stop-Process -Force
@@ -90,12 +93,12 @@ jobs:
           if (Test-Path "$dir\Tokka.exe") { throw 'still there after uninstall' }
           'uninstalled' | Tee-Object -Append ci-out/log.txt
       - name: Write the report
-        if: ${{ !cancelled() }}
+        if: always()
         env:
           STEPS: ${{ toJSON(steps) }}
         run: node scripts/ci-report.mjs
       - name: Save results to ci-results
-        if: ${{ !cancelled() }}
+        if: always()
         shell: bash
         run: |
           git config user.name "github-actions[bot]"

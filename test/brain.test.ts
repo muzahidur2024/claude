@@ -191,3 +191,13 @@ describe('free and paid view', () => {
     r.run(10 * SEC); expect(r.scene()).toBe('rest'); expect(r.data.settings.outfit).toBe('crown');
   });
 });
+
+describe('late greeting', () => {
+  it('never pushes away the ball or a sign', () => {
+    const r = rig((d) => { d.tasks = [{ id: 'a', text: 'Write', createdAt: 0 }]; });
+    r.brain.start();
+    for (let i = 0; i <= 18; i++) { r.brain.play('yarn'); if (i < 18) r.run(10 * SEC); }
+    expect(r.scene()).toBe('ball');
+    r.brain.hello(); expect(r.scene()).toBe('ball');
+  });
+});

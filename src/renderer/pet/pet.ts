@@ -103,6 +103,7 @@ function put(el: HTMLElement, lift = 0): void {
   el.style.setProperty('--tip', `${Math.min(w - 26, Math.max(20, x - left))}px`);
   el.style.marginBottom = `${lift}px`;
 }
+let bubbleLift = 0;
 let typing = false;
 function setTyping(on: boolean): void { if (on !== typing) { typing = on; api.typing(on); } }
 
@@ -123,9 +124,16 @@ function show(v: PetView): void {
     return el;
   }));
   bubble.hidden = false;
-  bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
-  const tall = { sign: 0.15, party: 0.3 }[v.scene as string] ?? (held ? 0.12 : v.outfit === 'crown' || v.outfit === 'robot' ? 0.06 : 0);
-  put(bubble, CAT_PX[v.size] * tall);
+  bubble.style.animation = 'none';
+  // Balanced lines are often shorter than the box; shrink it to fit.
+  const line = $('line'), range = document.createRange();
+  line.style.width = '';
+  range.selectNodeContents(line);
+  line.style.width = `${Math.ceil(range.getBoundingClientRect().width) + 1}px`;
+  void bubble.offsetWidth; bubble.style.animation = '';
+  const tall = { sign: 0.15, party: 0.3 }[v.scene as string] ?? (held ? 0.12 : v.outfit === 'crown' || v.outfit === 'robot' ? 0.1 : 0);
+  bubbleLift = CAT_PX[v.size] * tall;
+  put(bubble, bubbleLift);
   setTyping(v.scene === 'drift');
   if (v.scene === 'drift') stepText.focus();
   recheckMouse();
@@ -288,6 +296,7 @@ paper.setAttribute('viewBox', '0 0 300 300');
 paper.append(...rects);
 let partyOn = false;
 
+let drawnX = -1;
 let raf = 0, nap = 0, before = clock(), frames = 0;
 const CALM: Anim[] = ['sit', 'nap'];
 function wake(): void { if (!raf && !document.hidden) { clearTimeout(nap); nap = 0; raf = requestAnimationFrame(frame); } }
@@ -301,7 +310,10 @@ function frame(): void {
     const gap = trip.to - x, go = trip.speed * dt;
     if (Math.abs(gap) <= go) { x = trip.to; const done = trip.then; trip = null; done(); } else x += Math.sign(gap) * go;
   }
+  const was = drawnX;
   moveYarn(dt, t);
+  drawnX = x;
+  if (was !== x && !bubble.hidden) put(bubble, bubbleLift);
   const quiet = still(), at = t - since;
   let p = pose(anim, quiet ? (anim === 'celebrate' ? 3.7 : anim === 'sulk' ? 1.6 : 0.5) : at, dir);
   if (from) { const k = at / 0.22; if (k >= 1 || quiet) from = null; else p = lerpPose(from, p, k * k * (3 - 2 * k)); }

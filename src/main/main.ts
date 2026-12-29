@@ -21,6 +21,10 @@ import { lockDown, ORIGIN, registerScheme } from './security.ts';
 const TEST = process.argv.includes('--tokka-test');
 const dataArg = process.argv.find((a) => a.startsWith('--tokka-data='));
 if (TEST && dataArg) app.setPath('userData', path.resolve(dataArg.slice('--tokka-data='.length)));
+// Load Node's lazy web classes now. Loading them later, with a debugger attached, could fail half-way and leave blank pages.
+performance.now();
+void new Response('');
+
 app.setAppUserModelId('com.tokka.app');
 registerScheme();
 if (!app.requestSingleInstanceLock()) app.exit(0);
@@ -98,8 +102,9 @@ function createPet(): void {
   });
   pet.setAlwaysOnTop(true, 'screen-saver');
   pet.setIgnoreMouseEvents(true, { forward: true });
+  pet.webContents.on('render-process-gone', () => { if (!quitting) pet?.webContents.reload(); });
   pet.on('close', (e) => { if (!quitting) e.preventDefault(); });
-  void pet.loadURL(`${ORIGIN}/pet/index.html`);
+  pet.loadURL(`${ORIGIN}/pet/index.html`).catch(() => { /* security.ts tries again */ });
 }
 
 let lastView = '';
@@ -165,7 +170,7 @@ function openPanel(to: Page, add = false): void {
     // Closing the welcome cards early is fine: Tokka just appears.
     if (!quitting && !brain.data.firstRunDone) { finishFirstRun(); }
   });
-  void panel.loadURL(`${ORIGIN}/panel/index.html`);
+  panel.loadURL(`${ORIGIN}/panel/index.html`).catch(() => { /* security.ts tries again */ });
 }
 
 function panelState(): PanelState {
