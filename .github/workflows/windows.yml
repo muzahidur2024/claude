@@ -71,6 +71,14 @@ jobs:
         run: |
           node e2e/windows-real.mjs 2>&1 | Tee-Object -Append ci-out/log.txt
           exit $LASTEXITCODE
+      - name: Quit 40 times
+        id: quit
+        timeout-minutes: 3
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          Get-Process Tokka -ErrorAction SilentlyContinue | Stop-Process -Force
+          node e2e/quit.mjs 2>&1 | Tee-Object -Append ci-out/log.txt
+          exit $LASTEXITCODE
       - name: Test every flow in the installed app
         id: flows
         timeout-minutes: 8

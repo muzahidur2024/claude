@@ -6,7 +6,7 @@ const real = await readFile('ci-out/real.json', 'utf8').catch(() => 'not written
 await mkdir('ci-out/publish/shots', { recursive: true });
 await cp('ci-out/shots', 'ci-out/publish/shots', { recursive: true }).catch(() => {});
 const rows = Object.entries(steps).map(([k, v]) => `| ${k} | ${v.outcome} |`).join('\n');
-const need = ['deps', 'logic', 'build', 'install', 'real', 'flows', 'uninstall'];
+const need = ['deps', 'logic', 'build', 'install', 'real', 'quit', 'flows', 'uninstall'];
 const ok = need.every((k) => steps[k]?.outcome === 'success');
 await writeFile('ci-out/publish/report.md', `# Windows: ${ok ? 'PASSED' : 'FAILED'}
 

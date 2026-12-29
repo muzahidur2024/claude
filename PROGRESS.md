@@ -19,7 +19,7 @@ Next step: none. See FINISHED.md for what only the owner can do.
 
 ## Log
 - Run 1: the repo was empty, so `claude/tokka` has no parent branch.
-- Run 1: about 1 in 300 Electron exits on the Linux VM hangs in the kernel after our code is done. The test harness ends it and prints a note.
+- Run 1: twice (once here, once on Windows) the app didn't finish closing while the test tool was attached. About 900 plain and 450 attached exits on Linux then showed no hang. Quit now ends the process itself once data is saved, and the Windows workflow counts 40 real quits.
 - Run 1: the first Windows build installed but never started (part of koffi was left out of the package). Fixed; the packaged app is now tested on Linux too.
 - Run 1: first full Windows pass at be3c8a2: install, 20 flows, real mouse, start-up entry, uninstall. Idle CPU 0.17%.
 

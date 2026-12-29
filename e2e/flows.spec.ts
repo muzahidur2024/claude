@@ -194,7 +194,7 @@ test('tasks panel: add, edit, reorder, delete, done; survives a restart', async 
   await expect.poll(() => readFile(a).fish).toBe(3);
 
   const { dir, problems } = a;
-  await a.app.close();
+  await a.close(true);
   expect(problems).toEqual([]);
   a = await launch({ dir });
   expect(await a.hook((k) => k.brain().data.tasks.map((t: { text: string }) => t.text))).toEqual(['Write the report', 'Call the bank']);

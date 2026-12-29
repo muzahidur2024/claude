@@ -372,7 +372,10 @@ ipcMain.handle('panel:act', (e, name: string, ...a) => {
 
 app.on('second-instance', () => { hidden = false; tick(); buildTray(); openPanel('tasks'); });
 app.on('window-all-closed', () => { /* lives in the tray */ });
-app.on('before-quit', () => { quitting = true; if (brain) save(); });
+// Quit must always quit. Everything is on disk after save(), so end the process ourselves if Chromium's own goodbye gets stuck.
+const end = (): void => { tray?.destroy(); process.kill(process.pid, 'SIGKILL'); };
+app.on('before-quit', () => { quitting = true; if (brain) save(); setTimeout(end, 3000); });
+app.on('quit', end);
 
 void app.whenReady().then(() => {
   lockDown(path.join(DIST, 'renderer'));
@@ -392,6 +395,7 @@ void app.whenReady().then(() => {
   setInterval(tick, 1000);
   if (!FAKE_MOUSE) setInterval(followMouse, 80);
   setTimeout(() => void recheck(), 5000);
+  if (TEST && process.argv.includes('--tokka-quit')) setTimeout(() => app.quit(), 1500);
   if (TEST) {
     (globalThis as Record<string, unknown>).__tokka = {
       test, shop, openPanel, tick, recheck, quns: () => quns, file: store.file,

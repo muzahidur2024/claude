@@ -16,7 +16,7 @@ export interface App {
   advance: (ms: number) => Promise<void>;
   scene: () => Promise<string>;
   shot: (name: string, page?: Page) => Promise<void>;
-  close: () => Promise<void>;
+  close: (keepData?: boolean) => Promise<void>;
 }
 
 export async function launch(opts: { data?: object; dir?: string } = {}): Promise<App> {
@@ -55,11 +55,11 @@ export async function launch(opts: { data?: object; dir?: string } = {}): Promis
       fs.mkdirSync(SHOTS, { recursive: true });
       await page.screenshot({ path: path.join(SHOTS, `${name}.png`), ...(page === pet ? { omitBackground: false } : {}) });
     },
-    close: async () => {
-      // About 1 in 300 Electron exits hangs in this Linux VM's kernel after our code is done. End it and say so.
+    close: async (keepData = false) => {
+      // Very rarely Electron doesn't finish closing while a test tool is attached. End it and say so.
       const hung = await Promise.race([app.close().then(() => false), new Promise<boolean>((r) => { setTimeout(() => r(true), 12_000); })]);
       if (hung) { console.log('note: Electron did not exit by itself; ended it'); app.process().kill('SIGKILL'); }
-      if (!opts.dir) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); },
+      if (!opts.dir && !keepData) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); },
   };
 }
 
