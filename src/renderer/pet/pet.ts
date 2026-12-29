@@ -176,7 +176,8 @@ function countdown(): void {
   timer.hidden = !end || !bubble.hidden;
   if (!end || timer.hidden) return;
   const left = Math.max(0, Math.ceil((end - Date.now() - skew) / 1000));
-  timer.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  timer.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}${view?.task ? ` · ${view.task}` : ''}`;
+  timer.title = view?.task ?? '';
   timer.style.left = `${x}px`;
 }
 /** The main process owns the clock; tests move it. */

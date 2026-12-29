@@ -76,7 +76,7 @@ test('"I drifted" gets a kind reply, a tiny step and two minutes', async () => {
   await press(a, 'Start 2 minutes');
   await expect.poll(() => a.scene()).toBe('tiny');
   await expect(a.pet.locator('#timer')).toBeVisible({ timeout: 8000 });
-  await expect(a.pet.locator('#timer')).toHaveText(/^1:5\d$/);
+  await expect(a.pet.locator('#timer')).toHaveText(/^1:5\d · Open the document$/);
   await a.shot('08-tiny-timer');
   await a.advance(2 * MIN);
   await expect(a.pet.getByRole('button', { name: 'Keep going' })).toBeVisible();

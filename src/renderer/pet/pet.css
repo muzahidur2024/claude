@@ -21,7 +21,8 @@ body { font: 500 15px/1.3 var(--round); color: var(--ink); --cat: 200px; --lift:
 #line { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.22; text-wrap: balance; }
 #chip { margin: 7px 0 0; padding: 5px 10px 3px; border-radius: 9px; background: var(--mustard-soft); font-size: 14px; font-weight: 600; width: fit-content; max-width: 100%;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-#buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+#buttons { display: grid; grid-template-columns: auto auto; gap: 7px; }
+#buttons .btn { white-space: nowrap; padding-inline: 10px; }
 #buttons:not(:empty) { margin-top: 11px; }
 #buttons .btn:only-child { grid-column: span 2; }
 #step { margin: 9px 0 0; }
@@ -37,7 +38,7 @@ body { font: 500 15px/1.3 var(--round); color: var(--ink); --cat: 200px; --lift:
 .tool.main { background: var(--mustard); }
 .tool svg { width: 20px; height: 20px; }
 
-#timer { position: absolute; left: 0; bottom: calc(var(--lift) - 4px); translate: -50% 0; margin: 0; padding: 5px 13px 2px; background: var(--ink); color: var(--cream); border-radius: 99px;
+#timer { max-width: 290px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; position: absolute; left: 0; bottom: calc(var(--lift) - 4px); translate: -50% 0; margin: 0; padding: 5px 13px 2px; background: var(--ink); color: var(--cream); border-radius: 99px;
   font: 700 17px/1.2 var(--round); font-variant-numeric: tabular-nums; pointer-events: none; }
 #yarn { position: absolute; left: 0; bottom: 0; width: 42px; height: 42px; margin: 0 0 0 -21px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; }
 #yarn svg { width: 100%; height: 100%; display: block; }
