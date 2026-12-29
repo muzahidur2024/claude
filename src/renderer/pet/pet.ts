@@ -198,6 +198,7 @@ function test(mx: number, my: number): void {
     cardTimer = window.setTimeout(hit ? showCard : () => { hideCard(); if (view?.scene === 'rest' && !trip) goHome(); }, hit ? 220 : 450);
   }
 }
+api.onMouse((m) => { mouse = m; test(m.x, m.y); });
 addEventListener('mousemove', (e) => { mouse = { x: e.clientX, y: e.clientY }; test(mouse.x, mouse.y); });
 document.documentElement.addEventListener('mouseleave', () => { mouse = { x: -1, y: -1 }; test(-1, -1); });
 

@@ -5,6 +5,7 @@ const on = <T>(channel: string) => (cb: (v: T) => void): void => { ipcRenderer.o
 const api = {
   onView: on<PetView>('pet:view'),
   onHome: on<number>('pet:home'),
+  onMouse: on<{ x: number; y: number }>('pet:mouse'),
   ready: () => ipcRenderer.send('pet:ready'),
   press: (id: PetButton, text?: string) => ipcRenderer.send('pet:press', id, text),
   play: (kind: string) => ipcRenderer.send('pet:play', kind),

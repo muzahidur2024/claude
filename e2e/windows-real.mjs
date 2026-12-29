@@ -8,7 +8,6 @@ import path from 'node:path';
 import koffi from 'koffi';
 
 const user32 = koffi.load('user32.dll');
-const SetCursorPos = user32.func('bool __stdcall SetCursorPos(int x, int y)');
 const mouse_event = user32.func('void __stdcall mouse_event(uint32 f, uint32 x, uint32 y, uint32 d, uintptr_t e)');
 const shots = process.env.TOKKA_SHOTS ?? 'ci-out/shots';
 mkdirSync(shots, { recursive: true });
@@ -17,7 +16,11 @@ const results = {}, failed = [];
 const check = (name, ok, detail = '') => { results[name] = `${ok ? 'ok' : 'FAILED'}${detail === '' ? '' : ` (${detail})`}`; if (!ok) failed.push(name); };
 const powershell = (code) => execFileSync('powershell', ['-NoProfile', '-Command', code], { encoding: 'utf8' }).trim();
 const desktop = (name) => powershell(`Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object System.Drawing.Bitmap $b.Width,$b.Height; $g=[System.Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${path.resolve(shots, `${name}.png`)}')`);
-async function glide(x0, y0, x1, y1, n = 12) { for (let i = 1; i <= n; i++) { SetCursorPos(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n)); await wait(25); } }
+// mouse_event sends real input, as hardware does; SetCursorPos only teleports the pointer.
+const user = (n) => user32.func(`int __stdcall GetSystemMetrics(int n)`)(n);
+const W = user(0), H = user(1);
+const moveTo = (x, y) => mouse_event(0x8001, Math.round(((x + 0.5) * 65536) / W), Math.round(((y + 0.5) * 65536) / H), 0, 0);
+async function glide(x0, y0, x1, y1, n = 12) { for (let i = 1; i <= n; i++) { moveTo(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n)); await wait(25); } }
 const down = () => mouse_event(2, 0, 0, 0, 0), up = () => mouse_event(4, 0, 0, 0, 0);
 
 const dir = mkdtempSync(path.join(tmpdir(), 'tokka-real-'));
@@ -82,7 +85,7 @@ try {
   desktop('34-desktop-settings');
   await panel.getByLabel('Start with Windows').uncheck(); await wait(700);
   check('and removed again', runKey() === '');
-  await panel.close(); await hook('void k.advance(5000)');
+  await hook('void k.windows().panel.close()'); await hook('void k.advance(5000)');
 
   // Idle CPU over 20 s while napping, summed over all of Tokka's processes, as a share of the whole machine.
   await wait(9000);

@@ -322,3 +322,12 @@ test('windows are locked down', async () => {
   expect(csp).toBe('blocked');
   a.problems.length = 0; // the blocked request above is meant to complain
 });
+
+test('survives its panel page vanishing', async () => {
+  a = await launch({ data: saved() });
+  await a.hook((k) => { k.openPanel('settings'); });
+  await (await a.panel()).close();
+  await a.advance(3 * SEC);
+  await a.hook((k) => { k.openPanel('tasks'); });
+  await expect((await a.panel()).getByLabel('Add a task')).toBeVisible();
+});

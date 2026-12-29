@@ -19,6 +19,7 @@ import { lockDown, ORIGIN, registerScheme } from './security.ts';
 // ---- start-up ------------------------------------------------------------------
 
 const TEST = process.argv.includes('--tokka-test');
+const FAKE_MOUSE = TEST && !process.argv.includes('--tokka-real-mouse');
 const dataArg = process.argv.find((a) => a.startsWith('--tokka-data='));
 if (TEST && dataArg) app.setPath('userData', path.resolve(dataArg.slice('--tokka-data='.length)));
 // Load Node's lazy web classes now. Loading them later, with a debugger attached, could fail half-way and leave blank pages.
@@ -126,10 +127,21 @@ function showOrHidePet(): void {
   } else if (!want && pet.isVisible()) pet.hide();
 }
 
+/** Windows does not always tell a see-through window that the mouse is above it, so look for ourselves. */
+let seen = '';
+function followMouse(): void {
+  if (!pet?.isVisible()) return;
+  const m = screen.getCursorScreenPoint(), b = pet.getBounds(), x = m.x - b.x, y = m.y - b.y;
+  const inside = x >= 0 && y >= 0 && x < b.width && y < b.height, key = inside ? `${x},${y}` : '';
+  if (key === seen) return;
+  seen = key;
+  pet.webContents.send('pet:mouse', inside ? { x, y } : { x: -1, y: -1 });
+}
+
 let drag: { dx: number; dy: number } | null = null;
 function onDrag(step: string, x: number, y: number): void {
   if (!pet) return;
-  const p = TEST && !process.argv.includes('--tokka-real-mouse') ? { x, y } : screen.getCursorScreenPoint();
+  const p = FAKE_MOUSE ? { x, y } : screen.getCursorScreenPoint();
   const b = pet.getBounds();
   if (step === 'start') { drag = { dx: p.x - b.x, dy: p.y - b.y }; return; }
   if (!drag) return;
@@ -165,6 +177,8 @@ function openPanel(to: Page, add = false): void {
   });
   panel.removeMenu();
   panel.once('ready-to-show', () => { panel?.show(); panel?.focus(); });
+  const mine = panel;
+  mine.webContents.once('destroyed', () => { if (!mine.isDestroyed()) mine.destroy(); });
   panel.on('closed', () => {
     panel = null;
     // Closing the welcome cards early is fine: Tokka just appears.
@@ -371,6 +385,7 @@ void app.whenReady().then(() => {
   pet!.once('ready-to-show', () => { tick(); if (brain.data.firstRunDone) brain.hello(); });
   if (!brain.data.firstRunDone) openPanel('welcome');
   setInterval(tick, 1000);
+  if (!FAKE_MOUSE) setInterval(followMouse, 80);
   setTimeout(() => void recheck(), 5000);
   if (TEST) {
     (globalThis as Record<string, unknown>).__tokka = {
