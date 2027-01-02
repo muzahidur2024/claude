@@ -1,6 +1,6 @@
 # Windows: PASSED
 
-Commit 522497e0bfb8e55761bd3211ea04793e5b4e43ee, run 52630063571, 2026-12-29T22:50:18.710Z
+Commit 52a5ca310b1a6ae34340d972e9f98c2620331624, run 53285069710, 2027-01-02T10:38:46.588Z
 
 | Step | Result |
 | --- | --- |
@@ -24,7 +24,7 @@ Real desktop check:
   "version": "1.0.0",
   "clicks pass through empty parts": "ok (1)",
   "hover shows the card": "ok",
-  "a real click pokes the cat": "ok (My belly is a restricted area.)",
+  "a real click pokes the cat": "ok (Rude. Do it again.)",
   "the cat catches the click": "ok",
   "dragging moves Tokka": "ok (918,675 -> 766,570)",
   "dragging keeps the window size": "ok (520x410)",
@@ -32,6 +32,6 @@ Real desktop check:
   "start with Windows is written": "ok",
   "and removed again": "ok",
   "restingAnimation": "nap",
-  "idle CPU under 2%": "ok (0.29% of 4 cores)"
+  "idle CPU under 2%": "ok (0.17% of 4 cores)"
 }
 ```
