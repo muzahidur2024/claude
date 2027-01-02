@@ -3,7 +3,7 @@
 ## Get the installer
 
 1. Open the repository on GitHub and choose the **Actions** tab.
-2. Choose the newest green run of the **Windows** workflow on `claude/tokka`. (The one I checked last is [run 52630063571](https://github.com/muzahidur2024/claude/actions/runs/52630063571).)
+2. Choose the newest green run of the **Windows** workflow on `claude/tokka`. (The one I checked last is [run 53285069710](https://github.com/muzahidur2024/claude/actions/runs/53285069710).)
 3. At the bottom of the page, under **Artifacts**, download **Tokka-Setup** and unzip it. (GitHub needs you to be signed in, and keeps artifacts for 90 days.)
 4. Run `Tokka-Setup.exe`. Windows may warn that it doesn't know the publisher: **More info**, then **Run anyway**.
 

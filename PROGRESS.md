@@ -40,3 +40,4 @@ Next step: none. See FINISHED.md for what only the owner can do.
 
 ## After ALL DONE
 - 2027-01-02, at the owner's wish: checked the plan again (nothing missing) and added pep talks.
+- Windows pass for this at 52a5ca3 (run 53285069710): 67 logic tests, 21 flows, real mouse, 40 quits.
