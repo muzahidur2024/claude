@@ -21,6 +21,8 @@ export interface Reminder {
 export interface Settings {
   mood: Mood; outfit: Outfit; interval: Interval; size: Size;
   sound: boolean; autostart: boolean; reducedMotion: boolean;
+  /** Now and then an encouraging line during a session. */
+  pep: boolean;
   quiet: { on: boolean; from: string; to: string };
 }
 export interface Licence {
@@ -72,4 +74,6 @@ export interface PetView {
   sound: boolean;
   reducedMotion: boolean;
   tinyEndsAt?: number;
+  /** A pep talk: said with a nod, and never over something the user is doing. */
+  cheer?: boolean;
 }

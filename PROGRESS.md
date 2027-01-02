@@ -37,3 +37,6 @@ Next step: none. See FINISHED.md for what only the owner can do.
 9. The two-minute timer didn't say which tiny step you picked.
 10. Uninstalling left the start-up entry behind.
 - Run 1: final Windows pass at 522497e (run 52630063571): 60 logic tests, 20 flows, real mouse, 40 quits, install, uninstall.
+
+## After ALL DONE
+- 2027-01-02, at the owner's wish: checked the plan again (nothing missing) and added pep talks.

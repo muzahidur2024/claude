@@ -29,4 +29,5 @@ Choices made where the plan left room. Newest at the bottom.
 - **Each flow test shard gets its own virtual screen** (`scripts/test-app.sh`), so windows and the mouse never mix.
 - **The clip is silent with captions**, so no music licence is needed. The site and texts name a 30-day refund; that is a suggestion for the owner to confirm.
 - **Uninstalling removes the start-up entry** but keeps the user's data file.
+- **Pep talks (added 2027-01-02 at the owner's wish):** in about half of the stretches between check-ins, one short encouraging line halfway, in all three moods and in the free version. Never during silence, "Five more minutes" or a reminder; a missed one is dropped. On by default, with a switch. All lines are original: famous quotes are often credited to the wrong person.
 - **Tokka looks at the cursor position about 12 times a second** while visible, because Windows does not reliably tell a see-through window that the mouse is above it. Idle CPU with this on was 0.17% in the Windows test.

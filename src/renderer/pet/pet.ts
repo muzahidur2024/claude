@@ -59,6 +59,11 @@ function playScene(v: PetView): void {
     case 'rest': goHome(); break;
     case 'say':
       if (held) break;
+      if (v.cheer) {
+        if (!card.hidden || ball) return;
+        act('nod'); after(LENGTH.nod!, () => act('idle'));
+        break;
+      }
       if (cause === 'poked') { act('poked'); after(LENGTH.poked!, () => act('idle')); }
       else if (!ball && !trip) act('idle', false);
       cause = null;
@@ -359,7 +364,7 @@ api.onView((v) => {
   cat.setOutfit(v.outfit);
   if (!old || old.seq !== v.seq) playScene(v);
   else if (!card.hidden) { fillCard(v); put(card); }
-  if (v.scene !== 'rest') hideCard();
+  if (v.scene !== 'rest' && !v.cheer) hideCard();
   if (v.scene === 'tiny') {
     if (old?.scene !== 'tiny') { skew = v.tinyEndsAt! - Date.now() - 120_000; after(4, hush); }
     if (!ticker) ticker = window.setInterval(countdown, 250);

@@ -11,6 +11,8 @@ export const TIMES = {
   /** Peace after coming back to the desk before a late check-in. */
   settle: 60 * SEC,
   nod: 2600, party: 4000, say: 4500, typing: 2 * MIN,
+  /** How long a pep talk stays up, and the shortest stretch of work that gets one. */
+  pep: 8 * SEC, pepRoom: 9 * MIN,
   playLimit: 3 * MIN, playGap: 30 * SEC,
 };
 
@@ -30,7 +32,7 @@ type Phase =
 type Overlay =
   | { is: 'sign'; reminder: Reminder; since: number }
   | { is: 'ball'; until: number }
-  | { is: 'say'; until: number };
+  | { is: 'say'; until: number; cheer?: boolean };
 
 export type PlayKind = 'poke' | 'drag' | 'drop' | 'yarn' | 'treat';
 
@@ -47,12 +49,15 @@ export class Brain {
   private playStart = 0;
   private lastPlay = -Infinity;
   private ids = 0;
+  /** When the next pep talk is due, and the check-in it was planned for. */
+  private pep = { at: Infinity, before: 0 };
 
   constructor(
     public data: Data,
     private now: () => number,
     private onChange: (what: 'view' | 'data') => void = () => {},
     private lines = new LinePicker(),
+    private random: () => number = Math.random,
   ) {}
 
   // ---- helpers -------------------------------------------------------------
@@ -126,7 +131,7 @@ export class Brain {
         const busy = this.overlay && !(this.overlay.is === 'sign' && now - this.overlay.since >= TIMES.answer);
         if (now >= p.nextAt && !this.silent && !busy) {
           this.go({ is: 'ask', until: now + TIMES.answer, attempt: 1 }, 'checkin');
-        }
+        } else this.maybePep(now, p);
         break;
       }
       case 'ask':
@@ -164,6 +169,22 @@ export class Brain {
     }
   }
 
+  /** About every second stretch of work gets one encouraging line, halfway. A missed one is dropped, never saved up. */
+  private maybePep(now: number, p: { nextAt: number; snoozed?: boolean }): void {
+    if (this.pep.before !== p.nextAt) {
+      const left = p.nextAt - now;
+      const wanted = !p.snoozed && left >= TIMES.pepRoom && this.random() < 0.5;
+      this.pep = { at: wanted ? now + left / 2 : Infinity, before: p.nextAt };
+    }
+    if (now < this.pep.at) return;
+    this.pep.at = Infinity;
+    if (this.data.settings.pep && !this.silent && !this.overlay && !this.wantsSign(now)) {
+      this.overlay = { is: 'say', until: now + TIMES.pep, cheer: true };
+      this.speak('pep');
+    }
+  }
+
+  private wantsSign(now: number): boolean { return R.dueReminders(this.data, now).length > 0; }
   private wantsReminder(): boolean {
     const p = this.phase;
     return p.is === 'off' || (p.is === 'working' && !p.snoozed && this.now() < p.nextAt);
@@ -335,7 +356,7 @@ export class Brain {
     } else if (o?.is === 'ball') {
       scene = 'ball';
       buttons = [{ id: 'back', label: 'Back to it', main: true }, { id: 'done', label: 'Done!' }];
-    } else if (o?.is === 'say') scene = 'say';
+    } else if (o?.is === 'say') { scene = 'say'; if (o.cheer) extra.cheer = true; }
     else if (p.is !== 'off' && p.is !== 'working' && p.is !== 'paused') scene = p.is;
 
     if (scene === 'ask') {

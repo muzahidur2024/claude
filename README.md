@@ -16,6 +16,7 @@ The app isn't code-signed, so Windows may say it "protected your PC". Choose **M
 
 - **Start a session.** Pick a task and press Start. Tokka checks in every 10, 20 or 30 minutes, and only during a session.
 - **Answer the paw.** "I'm on it", "Done!", "Five more minutes" or "I drifted". If you say nothing for a minute it sulks, tries once more after three minutes, then lets it go.
+- **Pep talks.** Now and then, halfway between two check-ins, Tokka says something encouraging. It leaves by itself, and you can switch it off in Settings.
 - **Hover over Tokka** to see your current task, start or pause, add a task, throw yarn, or count fish.
 - **Drag it** anywhere, on any monitor. It remembers.
 - **Ctrl+Alt+T** adds a task from any app. The tray icon has Start or pause, Add task, Hide, Settings and Quit.

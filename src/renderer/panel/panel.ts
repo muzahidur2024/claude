@@ -205,12 +205,12 @@ function drawSettings(): void {
   picks('outfits', (Object.keys(OUTFIT_NAMES) as Outfit[]).map((v) => ({ v, label: OUTFIT_NAMES[v], art: portrait(v), locked: free && v !== 'none' })), free ? 'none' : s.outfit, (v) => set({ outfit: v }));
   picks('intervals', ([10, 20, 30] as const).map((v) => ({ v, label: `${v} min` })), s.interval, (v) => set({ interval: v }));
   picks('sizes', [{ v: 'S' as const, label: 'Small' }, { v: 'M' as const, label: 'Medium' }, { v: 'L' as const, label: 'Large' }], s.size, (v) => set({ size: v }));
-  for (const k of ['sound', 'autostart', 'reducedMotion'] as const) input(k).checked = s[k];
+  for (const k of ['sound', 'autostart', 'reducedMotion', 'pep'] as const) input(k).checked = s[k];
   $('autoRow').hidden = state.storeBuild;
   input('quietOn').checked = s.quiet.on; input('quietFrom').value = s.quiet.from; input('quietTo').value = s.quiet.to;
   $('quietTimes').hidden = !s.quiet.on;
 }
-for (const k of ['sound', 'autostart', 'reducedMotion'] as const) input(k).onchange = () => set({ [k]: input(k).checked });
+for (const k of ['sound', 'autostart', 'reducedMotion', 'pep'] as const) input(k).onchange = () => set({ [k]: input(k).checked });
 input('quietOn').onchange = () => set({ quiet: { on: input('quietOn').checked } });
 input('quietFrom').onchange = () => set({ quiet: { from: input('quietFrom').value } });
 input('quietTo').onchange = () => set({ quiet: { to: input('quietTo').value } });

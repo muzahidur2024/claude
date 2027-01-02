@@ -6,7 +6,7 @@ export const MAX_REMINDER = 80;
 
 export const defaultSettings = (): Settings => ({
   mood: 'buddy', outfit: 'none', interval: 20, size: 'M',
-  sound: false, autostart: false, reducedMotion: false,
+  sound: false, autostart: false, reducedMotion: false, pep: true,
   quiet: { on: false, from: '22:00', to: '08:00' },
 });
 
@@ -38,6 +38,7 @@ export function mergeSettings(base: Settings, patch: unknown): Settings {
     sound: bool(p.sound, base.sound),
     autostart: bool(p.autostart, base.autostart),
     reducedMotion: bool(p.reducedMotion, base.reducedMotion),
+    pep: bool(p.pep, base.pep),
     quiet: {
       on: bool(q.on, base.quiet.on),
       from: isTime(q.from) ? q.from : base.quiet.from,

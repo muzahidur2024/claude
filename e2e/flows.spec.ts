@@ -232,6 +232,36 @@ test('naps again after the mouse has left', async () => {
   await expect.poll(async () => (await debug(a)).anim, { timeout: 12_000 }).toBe('nap');
 });
 
+test('pep talk: a kind line halfway, now and then, with an off switch', async () => {
+  a = await launch({ data: saved() });
+  await a.hook((k) => { k.test.pep = true; k.brain().start(); });
+  await a.advance(10 * MIN + 2 * SEC);
+  expect(await a.scene()).toBe('say');
+  await expect(a.pet.locator('#bubble')).toBeVisible();
+  await a.pet.waitForTimeout(300); await a.shot('25-pep');
+  await a.advance(10 * SEC);
+  await expect(a.pet.locator('#bubble')).toBeHidden();
+  // The next one comes while the hover card is open: the card stays.
+  await a.advance(10 * MIN); await press(a, "I'm on it");
+  await a.advance(9 * MIN);
+  await expect.poll(async () => { const d = await debug(a); return Math.round(d.x) === d.homeX && ['sit', 'nap'].includes(d.anim); }, { timeout: 10_000 }).toBe(true);
+  const c = await catSpot(a);
+  await a.pet.mouse.move(c.x, c.y);
+  await expect(a.pet.locator('#card')).toBeVisible();
+  for (let i = 0; i < 90 && (await a.scene()) !== 'say'; i++) await a.advance(SEC);
+  expect(await a.scene()).toBe('say');
+  await a.pet.waitForTimeout(300);
+  await expect(a.pet.locator('#card')).toBeVisible();
+  await expect(a.pet.locator('#bubble')).toBeHidden();
+  await a.pet.mouse.move(4, 4);
+  await a.hook((k) => { k.openPanel('settings'); });
+  const p = await a.panel(), pep = p.getByLabel('Pep talks');
+  await expect(pep).toBeChecked();
+  await pep.scrollIntoViewIfNeeded(); await a.shot('26-pep-setting', p);
+  await pep.uncheck();
+  await expect.poll(() => readFile(a).settings.pep).toBe(false);
+});
+
 test('reminders page', async () => {
   a = await launch({ data: saved() });
   await a.hook((k) => { k.openPanel('reminders'); });

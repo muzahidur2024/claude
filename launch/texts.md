@@ -77,6 +77,7 @@ Tokka thinks it runs your office. Pick one task, press Start, and it checks in e
 - Poke it, drag it, throw it yarn
 - One fish in the treat jar for every finished task, and no streaks to lose
 - Silent in full-screen apps, presentations, quiet hours, and while you're away
+- A short encouraging line now and then while you work (you can switch it off)
 - Three moods and seven looks during the trial and with a licence. Gentle and the plain look are always free
 
 No account, no ads and no tracking. Your tasks stay on your computer. The app goes online only to check a licence key.

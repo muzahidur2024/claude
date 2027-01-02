@@ -34,7 +34,7 @@ const DIST = path.join(__dirname, '..');
 const ASSETS = path.join(DIST, '..', 'assets');
 
 /** Tests can move the clock and fake the surroundings. In normal use nothing here changes. */
-const test = { offset: 0, around: {} as Partial<Surroundings>, post: null as Post | null };
+const test = { offset: 0, around: {} as Partial<Surroundings>, post: null as Post | null, pep: false };
 const now = (): number => Date.now() + test.offset;
 const shop = { ...config };
 
@@ -63,7 +63,7 @@ function save(): void {
 const newBrain = (data = store.load(now())): Brain => new Brain(data, now, (what) => {
   if (what === 'data') dirty = true;
   queueRefresh();
-});
+}, undefined, () => (TEST ? (test.pep ? 0 : 1) : Math.random()));
 
 let refreshQueued = false;
 function queueRefresh(): void {

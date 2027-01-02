@@ -56,6 +56,11 @@
     "buddy": ["We're open for business!", "Go go go. I'll do the pacing."],
     "pushy": ["Work begins! I've rung a tiny bell.", "To your desk! I'll be on mine. It's yours."]
   },
+  "pep": {
+    "gentle": ["Small steps are still steps.", "You don't have to rush. Just stay.", "One line more. Then one more.", "Slow is fine. Slow gets there.", "You've started. That's the hard bit.", "It doesn't have to be perfect.", "I believe in you. Quietly."],
+    "buddy": ["You've got this. I've got the chair.", "Begin badly. Fix it later. Works for me.", "Every big thing was once half done.", "Look at you go! I told the plant.", "Done beats perfect. I checked twice.", "One thing at a time. That's the trick.", "I'd bet all my fish on you."],
+    "pushy": ["Onward! Greatness is mostly sitting here.", "Keep going! I've planned the parade.", "Mountains move. I've seen it. On TV.", "You're unstoppable. I signed the form.", "Courage! And maybe a glass of water.", "History is watching. So am I. Hello!", "This is the good part. The middle!"]
+  },
   "pause": {
     "any": ["Paused. I'll guard the biscuits.", "Break time. I invented those."]
   },

@@ -22,6 +22,12 @@ describe('lines', () => {
     for (const m of Object.keys(LINES) as (keyof typeof LINES)[])
       for (const mood of ['gentle', 'buddy', 'pushy'] as const) expect(new LinePicker().pick(m, mood)).toBeTruthy();
   });
+  it('says every pep talk once before repeating any', () => {
+    for (const mood of ['gentle', 'buddy', 'pushy'] as const) {
+      const p = new LinePicker(), n = LINES.pep[mood]!.length;
+      for (let round = 0; round < 3; round++) expect(new Set(Array.from({ length: n }, () => p.pick('pep', mood))).size).toBe(n);
+    }
+  });
   it('does not repeat itself back to back', () => {
     const p = new LinePicker(() => 0);
     expect(p.pick('checkin', 'buddy')).not.toBe(p.pick('checkin', 'buddy'));

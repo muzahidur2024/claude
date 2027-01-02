@@ -1,3 +1,4 @@
+import { LINES } from '../src/core/lines.ts';
 import { describe, expect, it } from 'vitest';
 import { HOUR, MIN, rig, SEC, T0 } from './helpers.ts';
 import type { Interval, PetButton } from '../src/core/types.ts';
@@ -199,5 +200,38 @@ describe('late greeting', () => {
     for (let i = 0; i <= 18; i++) { r.brain.play('yarn'); if (i < 18) r.run(10 * SEC); }
     expect(r.scene()).toBe('ball');
     r.brain.hello(); expect(r.scene()).toBe('ball');
+  });
+});
+
+describe('pep talks', () => {
+  const session = (luck = 0) => { const r = rig((d) => { d.tasks = [{ id: 'a', text: 'Write', createdAt: 0 }]; }); r.clock.luck = luck; r.brain.start(); return r; };
+  const heard = (r: ReturnType<typeof rig>, ms: number) => { let n = 0, was = 'rest'; for (let t = 0; t < ms; t += SEC) { r.run(SEC); const s = r.scene(); if (s === 'say' && was !== 'say') n++; was = s; } return n; };
+
+  it('says one line halfway, goes away by itself and leaves the check-in alone', () => {
+    const r = session(); r.run(9.9 * MIN); expect(r.scene()).toBe('rest');
+    r.run(10 * SEC); expect(r.scene()).toBe('say'); expect(r.brain.view().buttons).toEqual([]);
+    expect(Object.values(LINES.pep).flat()).toContain(r.brain.view().line);
+    r.run(10 * SEC); expect(r.scene()).toBe('rest');
+    expect(heard(r, 9.5 * MIN)).toBe(0);
+    r.run(20 * SEC); expect(r.scene()).toBe('ask');
+  });
+  it('is only sometimes, and only during a session', () => {
+    const r = session(0.9); r.run(10 * SEC); expect(heard(r, 19 * MIN)).toBe(0);
+    const off = rig(); off.clock.luck = 0; expect(heard(off, HOUR)).toBe(0);
+  });
+  it('can be switched off', () => {
+    const r = session(); r.brain.setSettings({ pep: false }); r.run(10 * SEC); expect(heard(r, 19 * MIN)).toBe(0);
+  });
+  it('keeps "Five more minutes" silent', () => {
+    const r = session(); r.run(20 * MIN); expect(r.scene()).toBe('ask');
+    r.brain.press('five'); r.run(5 * SEC); expect(heard(r, 4.8 * MIN)).toBe(0);
+  });
+  it('is dropped, not saved up, when Tokka must be silent', () => {
+    const r = session(); r.run(9 * MIN); r.clock.silent = true; r.run(3 * MIN); r.clock.silent = false;
+    expect(heard(r, 7 * MIN)).toBe(0);
+  });
+  it('gives way to a reminder', () => {
+    const r = session(); r.brain.addReminder({ text: 'Tea', time: '10:10', repeat: 'once' });
+    r.run(10 * MIN + SEC); expect(r.scene()).toBe('sign');
   });
 });
